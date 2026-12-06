@@ -478,7 +478,7 @@ def compute_heater_streaks(
     else:
         df["MIN_NUM"] = pd.to_numeric(df["MIN"], errors="coerce").fillna(0.0)
 
-    df = df[df["MIN_NUM"] >= min_minutes]
+    df = df[df["MIN_NUM"] > 0]
 
     if teams:
         team_set = {t.upper() for t in teams}
@@ -504,6 +504,8 @@ def compute_heater_streaks(
         ["PLAYER_ID", "PLAYER_NAME", "TEAM_ABBREVIATION"], sort=False
     ):
         if len(group) < min_games_played:
+            continue
+        if group["MIN_NUM"].mean() < min_minutes:
             continue
 
         for stat in stats:
